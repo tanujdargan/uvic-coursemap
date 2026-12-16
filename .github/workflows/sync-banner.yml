@@ -14,11 +14,22 @@ concurrency:
   group: sync-banner
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  actions: write
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      # GitHub auto-disables scheduled workflows after 60 days without repo
+      # activity. Re-enabling via the API on every run resets that timer.
+      - name: Keep schedule alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sync-banner.yml/enable"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
