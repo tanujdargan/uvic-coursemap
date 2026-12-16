@@ -46,7 +46,7 @@
     "js-cookie": "^3.0.5",
     "lucide-react": "^0.439.0",
     "mongodb": "^6.21.0",
-    "next": "14.2.8",
+    "next": "14.2.35",
     "next-themes": "^0.3.0",
     "pdf-parse": "^1.1.1",
     "react": "^18",
