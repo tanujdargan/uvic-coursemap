@@ -11,6 +11,15 @@
 
 import type { Section } from '@/utils/interfaces';
 
+// Every Banner request gets a hard timeout so a slow/down banner.uvic.ca fails
+// fast instead of holding a Vercel function until it hits its time limit.
+const BANNER_TIMEOUT_MS = 10_000;
+const fetch: typeof globalThis.fetch = (input, init) =>
+  globalThis.fetch(input, {
+    signal: AbortSignal.timeout(BANNER_TIMEOUT_MS),
+    ...init,
+  });
+
 export const BANNER_BASE =
   'https://banner.uvic.ca/StudentRegistrationSsb/ssb';
 

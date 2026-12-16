@@ -21,6 +21,13 @@ import { getCourseDataDb, SECTIONS_COLLECTION } from '@/lib/mongodb';
 export const runtime = 'nodejs';
 export const revalidate = 86400; // 1 day
 
+const KUALI_TIMEOUT_MS = 8_000;
+const fetch: typeof globalThis.fetch = (input, init) =>
+  globalThis.fetch(input, {
+    signal: AbortSignal.timeout(KUALI_TIMEOUT_MS),
+    ...init,
+  });
+
 const KUALI_BASE = 'https://uvic.kuali.co/api/v1/catalog';
 const KUALI_HEADERS = {
   'User-Agent': 'uvic-coursemap/1.0 (polite academic tool)',
